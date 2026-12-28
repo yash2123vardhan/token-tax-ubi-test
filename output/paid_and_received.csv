@@ -1,0 +1,16 @@
+year,income_group,income,taxes_paid,benefits_received,tax_rate,received_pct,per_dollar_paid,status
+2019,Middle fifth,81800.0,,,13.0,,,reported
+2019,Richest fifth,332100.0,,,24.0,,,reported
+2019,Top 1%,2000000.0,,,30.0,,,reported
+2020,Middle fifth,83300.0,,,7.5,,,reported
+2020,Richest fifth,357800.0,,,23.8,,,reported
+2020,Top 1%,2289300.0,,,30.0,,,reported
+2021,Middle fifth,86500.0,6700.0,22600.0,7.8,26.1272,3.3731,reported
+2021,Richest fifth,418100.0,103600.0,17000.0,24.8,4.066,0.1641,reported
+2021,Top 1%,3126400.0,931400.0,17700.0,29.8,0.5661,0.019,reported
+2022,Middle fifth,94000.0,12600.0,24000.0,13.4,25.5319,1.9048,calculated
+2022,Richest fifth,412600.0,106700.0,17800.0,25.9,4.3141,0.1668,calculated
+2022,Top 1%,,,,31.5,,,reported
+2023,Middle fifth,,,,,,,not found
+2023,Richest fifth,,,,,,,not found
+2023,Top 1%,,,,,,,not found

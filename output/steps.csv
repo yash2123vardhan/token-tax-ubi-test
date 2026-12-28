@@ -1,0 +1,13 @@
+part,step,result,kind,basis
+Cost,Adults in the US,269.8 million,Official figure,"Census, July 2025"
+Cost,x $500 x 12 months,"$1,619bn",Arithmetic,Total cost
+Cost,- 14.1% comes back as income tax,-$228bn,Assumption,"Uses the average income tax rate in 2023, from the IRS"
+Cost,- benefits it replaces,-$309bn,Assumption,Amounts are CBO's for 2026. Which benefits to replace is this project's choice
+Cost,= net cost a year,"$1,081bn",Arithmetic,
+Tax,"AI model revenue, world, 2026",$138bn,Estimate,"One analyst, Linley Gwennap. No official figure exists"
+Tax,x 71% taxable in the US,$98bn,Assumption,"Anthropic's US share, used for every company"
+Tax,x 10% tax,$9.8bn,Test rate,Chosen to give the tax a fair chance. H.R. 10044 starts at 2%
+Tax,- 10% avoided,$8.8bn,Assumption,0% and 30% are also tested
+Tax,"/ 1.10, because buyers buy less",$8.0bn,Assumption,Based on price studies
+Tax,Share of the net cost paid,0.7%,Arithmetic,
+Check,"10% of ALL world AI revenue, with none of the tax assumptions",$13.8bn,Arithmetic,"Pays 1.3% of the net cost, so the answer does not depend on them"

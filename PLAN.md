@@ -111,4 +111,9 @@ Family Assistance Plan and Milton Friedman's negative income tax.
 
 ## Changes after the plan was saved
 
-None yet.
+- **Wealth and tax of the richest was added,** at the author's request, with a chart that updates daily.
+- **A wealth tax was added** to the other ways to pay, using the same Federal Reserve data.
+- **The Sanders bill promises cash dividends.** This was found after the plan was written. It is not a token tax, but it is reported.
+- **AI revenue in 2030** uses the growth rate from a forecast of a narrower market, because no forecast of the full market was found.
+- **Taxes paid and benefits received by income group,** and tax rates since the Second World War, were added at the author's request.
+- The limits in section 3 were not changed.
