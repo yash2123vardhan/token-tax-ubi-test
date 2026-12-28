@@ -40,10 +40,12 @@ The [plan](PLAN.md) set the limits for being wrong before anything was calculate
 
 ## Who pays, and who receives
 
-![Federal tax paid and benefits received by income group](output/09_paid_and_received.png)
+![Federal tax paid, benefits received, income and wealth by group](output/09_paid_and_received.png)
 
 - **Middle fifth, 2022:** paid $12,600 in federal tax and received $24,000 in benefits. Much of that is Social Security and Medicare for retired people, who paid in earlier.
-- **Top 1%, 2021:** paid $931,400 and received $17,700.
+- **Top 1%, 2021:** paid $931,400 and received $17,700. It still had about $2.2 million on average after federal tax and means-tested benefits, about 25 times the middle fifth's $86,300.
+- **Wealth, 2026 Q3:** the top 1% held about 29% of household wealth, and the bottom half about 2.5%.
+- **Over time:** the top 1% share of income after transfers and taxes rose from 7% in 1979 to 14% in 2022 (CBO).
 - **Since 1945** the top tax rate fell from 94% to 37%, and the lowest from 23% to 10%. The top 1% really paid about 42% of income in the 1950s and 36% in 2014, counting all taxes.
   [Chart](output/10_tax_rates_since_1945.png)
 

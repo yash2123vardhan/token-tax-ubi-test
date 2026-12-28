@@ -194,8 +194,16 @@ def wealth() -> None:
 
 def paid_received(o) -> None:
     t = o["paid_and_received"]
-    fig, (a, b) = start("The middle fifth gets back more than it pays in federal tax. The top 1% pay far more than they get",
-                        "US households, % of income before federal tax and means-tested benefits", (12, 6), ncols=2, gridspec_kw={"width_ratios": [1, 1.35]})
+    raw = pd.read_csv(m.DATA / "taxes_and_benefits.csv").query("year == 2021").set_index("income_group")
+    keep, times = raw.after_tax_and_benefits, raw.after_tax_and_benefits["Top 1%"] / raw.after_tax_and_benefits["Middle fifth"]
+    fig = plt.figure(figsize=(12, 10.4))
+    ax = fig.subplot_mosaic("aaaa..bbbbbb\ncccccdddeeee", height_ratios=[1.45, 1])
+    a, b, c_, d_, e = (ax[k] for k in "abcde")
+    fig.text(0.015, 0.982, f"The top 1% pay a higher federal tax rate, and still keep about {times:.0f} times what the middle fifth keeps", fontsize=13.5, weight="bold", va="top")
+    fig.text(0.015, 0.947, "US households. Top: federal tax and benefits, % of income before federal tax and means-tested benefits. Bottom: who has more", fontsize=10, color=SOFT, va="top")
+    for x in ax.values():
+        x.spines[["top", "right", "left", "bottom"]].set_visible(False)
+        x.tick_params(length=0)
     for g, c in (("Top 1%", ORANGE), ("Richest fifth", GRAY), ("Middle fifth", BLUE)):
         d = t[(t.income_group == g) & t.tax_rate.notna()]
         a.plot(d.year, d.tax_rate, color=c, lw=2.4, marker="o", ms=7, mec="white")
@@ -218,8 +226,38 @@ def paid_received(o) -> None:
     b.set_title("Per household", loc="left", fontsize=11)
     b.barh(-9, 0, color=ORANGE, label="Federal tax paid"), b.barh(-9, 0, color=BLUE, label="Benefits received")
     b.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.01, 0.985), ncols=2, fontsize=10)
-    save(fig, "09_paid_and_received", "Benefits are Social Security, Medicare, Medicaid, food aid and similar. Much of it goes to retired people, who paid in when they worked. State and sales taxes, defence, roads and\n"
-         "schools are left out. 2023 exists only in a CBO Excel file that could not be read here. 2022 dollars for the top 1% were not found. Source: CBO, partly through the Tax Foundation and FinObservatory.", 0.88, 0.08)
+    groups = ["Middle fifth", "Richest fifth", "Top 1%"]
+    for i, (col, lab, color) in enumerate(((raw.income, "Before", GRAY), (keep, "After federal tax and means-tested benefits", BLUE))):
+        for j, g in enumerate(groups):
+            v = col[g]
+            c_.bar(j + (i - 0.5) * 0.4, v, 0.37, color=color, label=lab if j == 0 else None)
+            c_.text(j + (i - 0.5) * 0.4, v + 60000, f"${v / 1e6:.1f}m" if v >= 1e6 else f"${v / 1000:,.0f}k", ha="center", fontsize=9.5)
+    c_.set_xticks(range(3), groups, color=INK), c_.set_yticks([]), c_.set_ylim(0, 4100000)
+    c_.set_title("Average income per household, 2021", loc="left", fontsize=11)
+    c_.legend(frameon=False, loc="upper left", fontsize=9)
+    w = pd.read_csv(m.DATA / "wealth_by_group.csv")
+    quarter = w.Date.max()
+    w = w[w.Date == quarter].set_index("Category")["Net worth"]
+    for j, (v, color) in enumerate((((w.TopPt1 + w.RemainingTop1) / w.sum(), ORANGE), (w.Bottom50 / w.sum(), BLUE))):
+        d_.bar(j, 100 * v, 0.6, color=color)
+        d_.text(j, 100 * v + 0.6, f"{100 * v:.0f}%" if v > 0.1 else f"{100 * v:.1f}%", ha="center")
+    d_.set_xticks([0, 1], ["Top 1%", "Bottom half"], color=INK), d_.set_yticks([]), d_.set_ylim(0, 37)
+    d_.set_title(f"Share of all wealth, {quarter.replace(':', ' ')}", loc="left", fontsize=11)
+    sh = pd.read_csv(m.DATA / "top1_share.csv")
+    for i, (col, lab, color) in enumerate((("before_transfers_and_taxes", "Before", GRAY), ("after_transfers_and_taxes", "After transfers and taxes", ORANGE))):
+        e.bar(np.arange(2) + (i - 0.5) * 0.4, sh[col], 0.37, color=color, label=lab)
+        for j, v in enumerate(sh[col]):
+            e.text(j + (i - 0.5) * 0.4, v + 0.4, f"{v:.0f}%", ha="center")
+    e.set_xticks([0, 1], [str(y) for y in sh.year], color=INK), e.set_yticks([]), e.set_ylim(0, 25)
+    e.set_title("Top 1% share of all income", loc="left", fontsize=11)
+    e.legend(frameon=False, loc="upper left", fontsize=9)
+    fig.text(0.015, 0.012, "Benefits are Social Security, Medicare, Medicaid, food aid and similar. Much of it goes to retired people, who paid in when they worked.\n"
+             "State and sales taxes, defence, roads and schools are left out. A rise in the value of shares that have not been sold is not counted as income.\n"
+             "2023 is only in a CBO Excel file that could not be read here. 2022 dollars for the top 1% were not found.\n"
+             "Sources: CBO, partly through the Tax Foundation and FinObservatory; Federal Reserve Distributional Financial Accounts.", fontsize=8.5, color=SOFT)
+    fig.subplots_adjust(left=0.045, right=0.985, top=0.895, bottom=0.11, hspace=0.3, wspace=0.6)
+    fig.savefig(m.OUT / "09_paid_and_received.png", dpi=160, facecolor="white")
+    plt.close(fig)
 
 
 def rates_since_1945() -> None:
