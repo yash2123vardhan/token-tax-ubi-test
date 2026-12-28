@@ -1,0 +1,6 @@
+year,income_group,taxes_paid,benefits_received,received_per_dollar_paid,received_pct_of_income,paid_pct_of_income
+2021,Middle fifth,6700,22600,3.37,26.1,7.8
+2022,Middle fifth,12600,24000,1.9,25.5,13.4
+2021,Richest fifth,103600,17000,0.16,4.1,24.8
+2022,Richest fifth,106700,17800,0.17,4.3,25.9
+2021,Top 1%,931400,17700,0.02,0.6,29.8

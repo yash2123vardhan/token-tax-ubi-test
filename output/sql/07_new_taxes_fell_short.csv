@@ -1,0 +1,6 @@
+tax,year,period,predicted_musd,actual_musd,actual_pct_of_predicted,like_for_like
+Oil windfall profit tax,1980,"Fiscal 1980 to 1990, gross",393000,80070.0,20.0,True
+Indoor tanning tax,2014,2014,300,92.0,31.0,True
+Stock buyback tax,2024,Fiscal 2024,7875,4500.0,57.0,True
+Medical device tax,2013,January to June 2013,1200,913.4,76.0,True
+Luxury tax,1991,Fiscal 1991,98,168.4,172.0,False

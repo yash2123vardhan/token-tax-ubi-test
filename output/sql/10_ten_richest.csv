@@ -1,0 +1,11 @@
+rank,name,then_bn,now_bn,gain_bn,times_larger,running_total_bn
+1,Elon Musk,24.6,969.0,944.4,39.4,969.0
+2,Jeff Bezos,113.0,391.0,278.0,3.5,1360.0
+3,Mark Zuckerberg,54.7,252.6,197.9,4.6,1612.6
+4,Larry Page,50.9,242.1,191.2,4.8,1854.7
+5,Sergey Brin,49.1,222.9,173.8,4.5,2077.6
+6,Michael Dell,22.9,218.1,195.2,9.5,2295.7
+7,Larry Ellison,59.2,161.0,101.8,2.7,2456.7
+8,Steve Ballmer,52.7,147.7,95.0,2.8,2604.4
+9,Rob Walton,54.1,147.5,93.4,2.7,2751.9
+10,Amancio Ortega,55.8,147.2,91.4,2.6,2899.1
