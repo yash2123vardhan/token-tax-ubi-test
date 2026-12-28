@@ -1,0 +1,69 @@
+table Bills
+	lineageTag: 038f8dd5-8cf4-55f9-ba76-fc50ab3d037c
+
+	column Bill
+		dataType: string
+		lineageTag: bc25b749-951c-5aaa-ba29-4f271de0e4a8
+		summarizeBy: none
+		sourceColumn: Bill
+
+		annotation SummarizationSetBy = User
+
+	column Sponsor
+		dataType: string
+		lineageTag: 153f03a2-422d-5c82-8d4e-ce8cf24bf54b
+		summarizeBy: none
+		sourceColumn: Sponsor
+
+		annotation SummarizationSetBy = User
+
+	column Tax
+		dataType: string
+		lineageTag: d0c37862-7014-5d5d-8b6f-519e8cf2fd19
+		summarizeBy: none
+		sourceColumn: Tax
+
+		annotation SummarizationSetBy = User
+
+	column Rate
+		dataType: string
+		lineageTag: e3b8a6eb-f620-5e48-8168-b1d320ecaa4b
+		summarizeBy: none
+		sourceColumn: Rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Money for'
+		dataType: string
+		lineageTag: 6b40bbc3-1d54-5e33-b65a-2eb1023952c4
+		summarizeBy: none
+		sourceColumn: Money for
+
+		annotation SummarizationSetBy = User
+
+	column 'Cash to everyone'
+		dataType: string
+		lineageTag: 2b9d8856-e79a-534a-aa7f-033ed710d6ad
+		summarizeBy: none
+		sourceColumn: Cash to everyone
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: d40d21f6-1890-5544-92ff-d4a3f5e762e4
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	partition Bills = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "data/ai_tax_bills.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"bill", "sponsor", "tax", "rate", "money_for", "cash_to_everyone", "latest_status"}),
+				    Named = Table.RenameColumns(Kept, {{"bill", "Bill"}, {"sponsor", "Sponsor"}, {"tax", "Tax"}, {"rate", "Rate"}, {"money_for", "Money for"}, {"cash_to_everyone", "Cash to everyone"}, {"latest_status", "Status"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Bill", type text}, {"Sponsor", type text}, {"Tax", type text}, {"Rate", type text}, {"Money for", type text}, {"Cash to everyone", type text}, {"Status", type text}}, "en-US")
+				in
+				    Result

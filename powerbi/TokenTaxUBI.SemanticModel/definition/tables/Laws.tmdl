@@ -1,0 +1,57 @@
+table Laws
+	lineageTag: eb98a202-3867-5b47-8bab-4d9ec625d5be
+
+	measure 'Size, % of GDP' = SUM(Laws[First year, % of GDP])
+		formatString: 0.00
+		lineageTag: 220c5385-8e73-5790-84c5-c9e462ef49da
+
+	column Law
+		dataType: string
+		lineageTag: 4fa36ee2-7721-5631-8a72-d27db73086db
+		summarizeBy: none
+		sourceColumn: Law
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		lineageTag: 7a0868aa-4f9d-570d-a200-5dda036de482
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column President
+		dataType: string
+		lineageTag: 174b21a6-486d-59dc-9a27-975587374120
+		summarizeBy: none
+		sourceColumn: President
+
+		annotation SummarizationSetBy = User
+
+	column 'Party of president'
+		dataType: string
+		lineageTag: 3b831d9b-553f-5a5d-9549-fcac14c2446a
+		summarizeBy: none
+		sourceColumn: Party of president
+
+		annotation SummarizationSetBy = User
+
+	column 'First year, % of GDP'
+		dataType: double
+		lineageTag: 785ff2cd-d36c-571b-9d60-37b80fcd5c46
+		summarizeBy: none
+		sourceColumn: First year, % of GDP
+
+		annotation SummarizationSetBy = User
+
+	partition Laws = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "data/tax_laws.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"law", "year", "president", "president_party", "pct_gdp_first_year"}),
+				    Named = Table.RenameColumns(Kept, {{"law", "Law"}, {"year", "Year"}, {"president", "President"}, {"president_party", "Party of president"}, {"pct_gdp_first_year", "First year, % of GDP"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Law", type text}, {"Year", Int64.Type}, {"President", type text}, {"Party of president", type text}, {"First year, % of GDP", type number}}, "en-US")
+				in
+				    Result

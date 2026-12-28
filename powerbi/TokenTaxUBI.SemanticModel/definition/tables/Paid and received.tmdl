@@ -1,0 +1,62 @@
+table 'Paid and received'
+	lineageTag: d9d26b8b-2396-5a44-866e-b64c03350c69
+
+	measure 'Average tax rate, %' = AVERAGE('Paid and received'[Tax rate])
+		formatString: 0.0
+		lineageTag: 22e4c329-1fa2-5fe2-ad6b-180a2bc178ab
+
+	measure 'Received per $1 of tax' = VAR t = FILTER('Paid and received', NOT ISBLANK('Paid and received'[Taxes paid])) RETURN DIVIDE(SUMX(t, 'Paid and received'[Benefits received]), SUMX(t, 'Paid and received'[Taxes paid]))
+		formatString: $0.00
+		lineageTag: dfb96875-2a9a-55cc-9f19-5717daa5901e
+
+	column Year
+		dataType: int64
+		lineageTag: 17ae7a13-6b83-5533-835b-5ac33215a166
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Group
+		dataType: string
+		lineageTag: 6090926a-9ee6-5682-b7d6-06174db32ceb
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = User
+
+	column 'Taxes paid'
+		dataType: double
+		lineageTag: 0606913a-cabf-5911-84a4-c88ba6861507
+		summarizeBy: none
+		sourceColumn: Taxes paid
+
+		annotation SummarizationSetBy = User
+
+	column 'Benefits received'
+		dataType: double
+		lineageTag: 3b4f5459-55a3-587a-88c9-2dd5c8946c85
+		summarizeBy: none
+		sourceColumn: Benefits received
+
+		annotation SummarizationSetBy = User
+
+	column 'Tax rate'
+		dataType: double
+		lineageTag: d2a864f2-a97b-5ef5-994f-3cf0c15bb9e3
+		summarizeBy: none
+		sourceColumn: Tax rate
+
+		annotation SummarizationSetBy = User
+
+	partition 'Paid and received' = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "data/taxes_and_benefits.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Extra = Table.SelectRows(Source, each [status] <> "not found"),
+				    Kept = Table.SelectColumns(Extra, {"year", "income_group", "taxes_paid", "benefits_received", "tax_rate"}),
+				    Named = Table.RenameColumns(Kept, {{"year", "Year"}, {"income_group", "Group"}, {"taxes_paid", "Taxes paid"}, {"benefits_received", "Benefits received"}, {"tax_rate", "Tax rate"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Year", Int64.Type}, {"Group", type text}, {"Taxes paid", type number}, {"Benefits received", type number}, {"Tax rate", type number}}, "en-US")
+				in
+				    Result

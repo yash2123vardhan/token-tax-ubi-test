@@ -1,0 +1,65 @@
+table Inputs
+	lineageTag: f1dcefa5-661b-556a-815a-e22a9214f158
+
+	measure 'Chosen UBI' = SELECTEDVALUE('UBI amount'[Dollars a month], 500)
+		formatString: $#,0
+		lineageTag: 9f2e42fb-978e-55be-93d9-30c7cd421089
+
+	measure 'Chosen rate' = DIVIDE(SELECTEDVALUE('Tax rate'[Rate, %], 10), 100)
+		formatString: 0%
+		lineageTag: 3a1df9d9-28da-5881-9e22-66838800aeb5
+
+	measure 'Net cost, $bn' = 12 * [Chosen UBI] * CALCULATE(SUM(Inputs[Value]), Inputs[Key] = "adults") / 1000000000 * (1 - 0.141) - CALCULATE(SUM(Inputs[Value]), Inputs[Key] IN {"snap", "credits", "ssi", "family"})
+		formatString: #,0
+		lineageTag: e9eb4d32-46a3-5041-b2fa-a8f626328608
+
+	measure 'Net cost, % of GDP' = DIVIDE([Net cost, $bn], CALCULATE(SUM(Inputs[Value]), Inputs[Key] = "gdp"))
+		formatString: 0.0%
+		lineageTag: ddd4e9ed-a920-58a7-ad0c-c796b904b7b8
+
+	measure 'Token tax raises, $bn' = [Chosen rate] * CALCULATE(SUM(AI[Value]), AI[Key] = "all_2026") * CALCULATE(SUM(AI[Value]), AI[Key] = "us_share") / 100 * 0.9 / (1 + [Chosen rate])
+		formatString: #,0.0
+		lineageTag: 06c577c9-6b6f-50fd-82be-01887d81bd34
+
+	measure 'Share of cost paid' = DIVIDE([Token tax raises, $bn], [Net cost, $bn])
+		formatString: 0.0%
+		lineageTag: 68b9489e-15c4-5dda-b58e-8355bbb7367d
+
+	measure 'Dollars per adult a month' = DIVIDE([Token tax raises, $bn] * 1000000000, CALCULATE(SUM(Inputs[Value]), Inputs[Key] = "adults") * 12)
+		formatString: $#,0.00
+		lineageTag: 371b4a77-581e-5730-a471-7206193e5165
+
+	column Key
+		dataType: string
+		lineageTag: 64f86793-0179-5253-a661-9c14349f6aad
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = User
+
+	column Item
+		dataType: string
+		lineageTag: d3369834-9bb1-54f7-ac01-14fd86492ae3
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = User
+
+	column Value
+		dataType: double
+		lineageTag: 7698b1a5-b799-5d9f-9897-6c6232774715
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+	partition Inputs = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "data/ubi_cost_inputs.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"key", "label", "value"}),
+				    Named = Table.RenameColumns(Kept, {{"key", "Key"}, {"label", "Item"}, {"value", "Value"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Key", type text}, {"Item", type text}, {"Value", type number}}, "en-US")
+				in
+				    Result

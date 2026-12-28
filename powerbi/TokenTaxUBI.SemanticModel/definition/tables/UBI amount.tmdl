@@ -1,0 +1,18 @@
+table 'UBI amount'
+	lineageTag: 0f3927c7-3e2b-55f1-aa74-ec53e6abb1ca
+
+	column 'Dollars a month'
+		dataType: int64
+		lineageTag: ebb88410-1605-5295-be2e-baafe0ed73db
+		summarizeBy: none
+		sourceColumn: Dollars a month
+
+		annotation SummarizationSetBy = User
+
+	partition 'UBI amount' = m
+		mode: import
+		source =
+				let
+				    Result = Table.FromList(List.Numbers(100, 20, 100), Splitter.SplitByNothing(), type table [#"Dollars a month" = Int64.Type])
+				in
+				    Result

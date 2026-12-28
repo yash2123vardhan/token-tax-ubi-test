@@ -1,0 +1,62 @@
+table 'House votes'
+	lineageTag: 75ea3268-d832-563f-94f5-5cb4c885b0c2
+
+	measure 'Democrats voting yes' = DIVIDE(SUM('House votes'[Yes, Democrats]), SUM('House votes'[Yes, Democrats]) + SUM('House votes'[No, Democrats]))
+		formatString: 0%
+		lineageTag: 9f3fea47-2245-5b72-90b2-5021f0b8c3aa
+
+	measure 'Republicans voting yes' = DIVIDE(SUM('House votes'[Yes, Republicans]), SUM('House votes'[Yes, Republicans]) + SUM('House votes'[No, Republicans]))
+		formatString: 0%
+		lineageTag: 1d860338-46cb-5314-9501-661f38aea149
+
+	column Law
+		dataType: string
+		lineageTag: f76a6ff5-1ab2-52f2-90dd-26fcbe84cf4f
+		summarizeBy: none
+		sourceColumn: Law
+
+		annotation SummarizationSetBy = User
+
+	column 'Yes, Democrats'
+		dataType: double
+		lineageTag: aef36d73-1525-59cd-9efa-d99bfbc81a43
+		summarizeBy: none
+		sourceColumn: Yes, Democrats
+
+		annotation SummarizationSetBy = User
+
+	column 'No, Democrats'
+		dataType: double
+		lineageTag: fbe3983b-970d-5886-b2ea-464ef76ee7e2
+		summarizeBy: none
+		sourceColumn: No, Democrats
+
+		annotation SummarizationSetBy = User
+
+	column 'Yes, Republicans'
+		dataType: double
+		lineageTag: 311c8ec0-70a6-501b-80e5-7fce319c95f8
+		summarizeBy: none
+		sourceColumn: Yes, Republicans
+
+		annotation SummarizationSetBy = User
+
+	column 'No, Republicans'
+		dataType: double
+		lineageTag: 2600cd8c-e8a6-5c5a-a861-768ad3fece53
+		summarizeBy: none
+		sourceColumn: No, Republicans
+
+		annotation SummarizationSetBy = User
+
+	partition 'House votes' = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "data/votes.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Extra = Table.SelectRows(Source, each [chamber] = "House" and [status] = "reported"),
+				    Kept = Table.SelectColumns(Extra, {"law", "yes_D", "no_D", "yes_R", "no_R"}),
+				    Named = Table.RenameColumns(Kept, {{"law", "Law"}, {"yes_D", "Yes, Democrats"}, {"no_D", "No, Democrats"}, {"yes_R", "Yes, Republicans"}, {"no_R", "No, Republicans"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Law", type text}, {"Yes, Democrats", type number}, {"No, Democrats", type number}, {"Yes, Republicans", type number}, {"No, Republicans", type number}}, "en-US")
+				in
+				    Result

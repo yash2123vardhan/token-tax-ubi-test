@@ -1,0 +1,3 @@
+relationship 557edc5c-664b-567d-bc61-526bc7921e44
+	fromColumn: 'House votes'.Law
+	toColumn: Laws.Law

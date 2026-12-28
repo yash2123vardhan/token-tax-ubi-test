@@ -1,0 +1,53 @@
+table Richest
+	lineageTag: 438e37f2-a22d-5a45-bc6a-3b7b390016fc
+
+	measure 'Wealth now, $bn' = SUM(Richest[Now])
+		formatString: #,0
+		lineageTag: 903c3588-de06-52f8-a34b-a638f13e367f
+
+	measure 'March 2020, $bn' = SUM(Richest[Then])
+		formatString: #,0
+		lineageTag: cca7e730-534f-5eb8-b423-511468b31fce
+
+	column Rank
+		dataType: int64
+		lineageTag: 73e33dcb-61c0-56df-b9e4-54fc00cd3cc5
+		summarizeBy: none
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = User
+
+	column Name
+		dataType: string
+		lineageTag: 46e5d21d-f2e3-5327-9404-3db5626aa43d
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = User
+
+	column Now
+		dataType: double
+		lineageTag: 9fdd3167-f157-503b-a151-279b3a7b9824
+		summarizeBy: none
+		sourceColumn: Now
+
+		annotation SummarizationSetBy = User
+
+	column Then
+		dataType: double
+		lineageTag: f9095c16-2b1b-5f2e-9682-5d8e9a6a3b7c
+		summarizeBy: none
+		sourceColumn: Then
+
+		annotation SummarizationSetBy = User
+
+	partition Richest = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "data/rich_top10.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"rank", "name", "now_bn", "then_bn"}),
+				    Named = Table.RenameColumns(Kept, {{"rank", "Rank"}, {"name", "Name"}, {"now_bn", "Now"}, {"then_bn", "Then"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Rank", Int64.Type}, {"Name", type text}, {"Now", type number}, {"Then", type number}}, "en-US")
+				in
+				    Result

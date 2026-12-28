@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Could a token tax fund a basic income?</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--muted:#666;--line:#e7e7e7;--soft:#f5f5f5;--blue:#257de0;--orange:#f47230;--red:#ec4647;--gray:#b8b8b8;--link:#1b64be}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--muted:#a6a6a6;--line:#303030;--soft:#242424;--blue:#338ced;--orange:#e76624;--red:#eb6263;--gray:#6e6e6e;--link:#6aabf1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{padding:14px 20px 10px;max-width:1500px;margin:0 auto}
+h1{font-size:1.15rem;margin:0}h2{font-size:1rem;margin:0}p{margin:0}.muted{color:var(--muted);font-size:.84rem}a{color:var(--link)}
+[role=tablist]{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin:6px 0 12px}
+[role=tab]{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;padding:7px 11px;cursor:pointer;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--orange);font-weight:600}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.two{display:grid;gap:14px 32px}
+label.s{display:block;margin-bottom:10px}label.s span{display:flex;justify-content:space-between;gap:12px}label.s b{white-space:nowrap}input[type=range]{width:100%;accent-color:var(--orange);margin:4px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 20px;margin-bottom:12px}.kpis b{display:block;font-size:1.45rem;line-height:1.2;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--ink);font-size:12.5px}svg .m{fill:var(--muted)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem;margin:4px 0}.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
+.scroll{overflow:auto}
+#tip{position:fixed;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 18px #0003;padding:7px 10px;font-size:.86rem;display:none;z-index:5;max-width:270px}
+footer{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
+@media (min-width:760px){html,body{height:100%}main{height:100vh;min-height:420px;display:flex;flex-direction:column}#page{flex:1;min-height:0;overflow:auto}footer{margin-top:auto}.two{grid-template-columns:minmax(270px,.8fr) 1.4fr}.two.even{grid-template-columns:1.5fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Could a tax on AI tokens fund a basic income in the US?</h1>
+  <div role="tablist" id="tabs"></div>
+  <section id="page" role="tabpanel" tabindex="-1"></section>
+  <footer id="foot"></footer>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent),$=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
+/* model:start - the same formulas as scripts/model.py */
+const M={
+  gross:m=>12*m*D.in.adults/1e9,
+  net:(m,rep)=>Math.max(0,M.gross(m)*(1-D.in.taxed_back)-(rep?D.in.replaced:0)),
+  base:x=>D.in.ai_world*D.in.us_share*x,
+  raised:(r,x)=>r*M.base(x)*(1-D.in.avoided)/(1+r),
+  needed:(t,x)=>{const c=M.base(x)*(1-D.in.avoided);return t>=c?null:t/(c-t)},
+  adult:b=>b*1e9/D.in.adults/12
+};
+/* model:end */
+let tab="Can it pay?",S={m:500,r:10,x:1,rep:true},rich=D.rich,live="";
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const n=(v,d=0)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}),bn=v=>v>=1000?`$${n(v/1000,2)}tn`:`$${n(v,v<10?1:0)}bn`,pc=v=>v>=10?n(v)+"%":v>=0.1?n(v,1)+"%":n(v,2)+"%";
+const hide=()=>$("tip").style.display="none";
+function hover(e,text){e.setAttribute("tabindex",0);e.setAttribute("role","img");e.setAttribute("aria-label",text);const s=ev=>{const t=$("tip");t.textContent=text;t.style.display="block";const b=e.getBoundingClientRect(),x=ev.clientX??b.left+b.width/2,y=ev.clientY??b.top;t.style.left=Math.max(6,Math.min(x+12,innerWidth-t.offsetWidth-8))+"px";t.style.top=Math.max(6,Math.min(y+12,innerHeight-t.offsetHeight-8))+"px"};e.onpointermove=e.onfocus=s;e.onpointerleave=e.onblur=hide;return e}
+function hbars(rows,W,row,L){const max=Math.max(...rows.map(r=>r[1])),R=118,H=rows.length*row,g=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H});
+  rows.forEach(([k,v,c,t,tip],i)=>{const w=Math.max(2,(W-L-R)*v/max),y=i*row;g.append(sv("text",{x:L-10,y:y+row/2+4,"text-anchor":"end"},k),hover(sv("rect",{x:L,y:y+row*.2,width:w,height:row*.6,rx:3,fill:`var(--${c})`}),tip||`${k}: ${t}`),sv("text",{x:L+w+7,y:y+row/2+4},t))});return g}
+const key=a=>{const k=el("div",null,"key");a.forEach(([c,t])=>{const s=el("span"),i=el("i");i.style.setProperty("--c",`var(--${c})`);s.append(i,t);k.append(s)});return k};
+const wide=()=>innerWidth>=760,room=()=>wide()?Math.max(230,innerHeight-175):330;
+
+const PAGES={
+"Can it pay?":{src:"Census, CBO, IRS, Linley Gwennap, Anthropic S-1. Assumes the tax is passed on to buyers, who then buy less; 71% of AI revenue is taxable in the US; 10% is avoided.",draw(p){
+  const t=el("div",null,"two"),a=el("div"),b=el("div");t.append(a,b);p.append(t);
+  const slide=(k,text,min,max,step,f)=>{const l=el("label",null,"s"),s=el("span"),v=el("b",f(S[k])),i=el("input");s.append(text,v);Object.assign(i,{type:"range",min,max,step});i.value=S[k];i.oninput=()=>{S[k]=+i.value;v.textContent=f(S[k]);out()};l.append(s,i);a.append(l)};
+  slide("m","Basic income for every adult",100,2000,50,v=>`$${n(v)} a month`);
+  slide("r","Token tax rate",1,100,1,v=>v+"%");
+  slide("x","AI revenue",1,100,1,v=>v==1?"today":`${v} times today`);
+  const l=el("label"),c=el("input");c.type="checkbox";c.checked=S.rep;c.onchange=()=>{S.rep=c.checked;out()};l.append(c," It replaces food aid, tax credits, SSI and family support");l.className="muted";a.append(l);
+  const out=()=>{b.replaceChildren();const net=M.net(S.m,S.rep),got=M.raised(S.r/100,S.x),need=M.needed(net,S.x),k=el("div",null,"kpis");
+    [[pc(net?100*got/net:100),"of the net cost is paid by the tax"],[`$${n(M.adult(got),2)}`,"per adult a month is what the tax could pay"],[bn(got),"raised a year"],[need==null?"No rate":need>10?"Over 1,000%":pc(100*need),need==null?"is high enough to pay for it":"tax rate needed to pay for it"]].forEach(([v,s])=>{const d=el("div");d.append(el("b",v),el("span",s,"muted"));k.append(d)});
+    b.append(k,el("h2","Net cost against what different taxes raise, a year"));
+    const W=b.clientWidth||600,rows=[[`Basic income, $${n(S.m)}`,net,"orange",bn(net)],[`Token tax, ${S.r}%`,got,"red",bn(got)],...D.options.map(o=>[o[0],o[1],"blue",bn(o[1])])];
+    b.append(hbars(rows,W,Math.min(34,Math.max(24,(room()-160)/rows.length)),W<520?150:215))};out()}},
+"10 richest, live":{src:"Forbes real-time list, through the free komed3/rtb-api on GitHub. Wealth is mostly shares, not income. March 2020 was near the bottom of a market crash, which makes the growth look larger. Not adjusted for inflation.",draw(p){
+  const r=rich.people,tot=r.reduce((s,x)=>s+x.now_bn-(x.then_bn??x.now_bn),0),day=d=>new Date(d+"T12:00Z").toLocaleDateString("en-US",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+  p.append(el("h2",`Together $${n(tot/1000,1)} trillion richer than in March 2020`),key([["gray","18 March 2020"],["orange",day(rich.date)+(live?" (live)":"")]]));
+  const W=Math.max(p.clientWidth,wide()?0:680),H=room()-20,B=38,T=20,max=Math.max(...r.map(x=>x.now_bn)),bw=W/r.length,g=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H,style:`min-width:${W}px`}),y=v=>(H-T-B)*v/max;
+  r.forEach((x,i)=>{const w=Math.min(44,bw*.36),X=bw*i+bw/2,tip=`${x.name}: $${n(x.now_bn,1)}bn now`+(x.then_bn==null?"":`, $${n(x.then_bn,1)}bn in March 2020 (${n(x.now_bn/x.then_bn,1)} times)`);
+    [[X-w-1,x.then_bn,"gray"],[X+1,x.now_bn,"orange"]].forEach(([q,v,c],j)=>{if(v!=null)g.append(hover(sv("rect",{x:q,y:H-B-y(v),width:w,height:Math.max(1,y(v)),rx:3,fill:`var(--${c})`}),tip));g.append(sv("text",{x:q+w/2,y:H-B-y(v??0)-5,"text-anchor":"middle",class:j?"":"m","font-weight":j?600:400},v==null?"n/a":n(v)))});
+    const [f,...s]=x.name.split(" ");g.append(sv("text",{x:X,y:H-B+16,"text-anchor":"middle"},f),sv("text",{x:X,y:H-B+31,"text-anchor":"middle"},s.join(" ")))});const s=el("div",null,"scroll");s.append(g);p.append(s)}},
+"Wealth and tax":{src:"Federal Reserve Distributional Financial Accounts; IRS through the Tax Foundation; Balkir and others (NBER 34170); Splinter through the Cato Institute. Wealth is not adjusted for inflation.",draw(p){
+  const t=el("div",null,"two even"),a=el("div"),b=el("div");t.append(a,b);p.append(t);const w=D.wealth,W=a.clientWidth||600,H=room()-46,R=150,L=26,T=8,B=22,N=w.dates.length,max=15,X=i=>L+(W-L-R)*i/(N-1),Y=v=>T+(H-T-B)*(1-v/max),g=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H});
+  a.append(el("h2","Wealth of each group, times its 1989 level"));for(let v=0;v<=15;v+=5)g.append(sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"var(--line)"}),sv("text",{x:L-6,y:Y(v)+4,"text-anchor":"end",class:"m"},v));
+  w.dates.forEach((d,i)=>{if(/(1990|2000|2010|2020):Q1/.test(d))g.append(sv("text",{x:X(i),y:H-4,"text-anchor":"middle",class:"m"},d.slice(0,4)))});
+  let last=-99;[...w.groups].sort((q,z)=>z.v.at(-1)-q.v.at(-1)).forEach(s=>{const c=s.k==="Richest 0.1%"?"orange":s.k==="Bottom half"?"blue":"gray";g.append(sv("path",{d:"M"+s.v.map((v,i)=>X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("L"),fill:"none",stroke:`var(--${c})`,"stroke-width":c==="gray"?1.4:2.4}));const y=Math.max(Y(s.v.at(-1))+4,last+15);last=y;g.append(sv("text",{x:W-R+6,y},`${s.k}: ${n(s.v.at(-1),1)}x`))});
+  const line=sv("line",{y1:T,y2:H-B,stroke:"var(--muted)",visibility:"hidden"}),hit=sv("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"});hit.onpointermove=ev=>{const q=g.getBoundingClientRect(),i=Math.max(0,Math.min(N-1,Math.round(((ev.clientX-q.left)*W/q.width-L)/(W-L-R)*(N-1))));line.setAttribute("x1",X(i));line.setAttribute("x2",X(i));line.setAttribute("visibility","visible");const z=$("tip");z.textContent=w.dates[i].replace(":"," ")+": "+w.groups.map(s=>`${s.k} ${n(s.v[i],1)}x`).join(", ");z.style.display="block";z.style.left=Math.min(ev.clientX+12,innerWidth-z.offsetWidth-8)+"px";z.style.top=ev.clientY+12+"px"};hit.onpointerleave=()=>{line.setAttribute("visibility","hidden");hide()};g.append(line,hit);a.append(g);
+  const q=b.clientWidth||360;b.append(el("h2","The top 1%, % of the US total"),hbars([["Income, 2001",17.4,"gray","17%"],["Income, 2023",20.6,"gray","21%"],["Income tax, 2001",33.2,"orange","33%"],["Income tax, 2023",38.4,"orange","38%"]],q,27,130));
+  const h=el("h2","All taxes paid, % of income, 2018-2020");h.style.marginTop="12px";b.append(h,hbars(D.rates.map(r=>[r[0],r[1],r[0].includes("critic")?"gray":"blue",r[1]+"%"]),q,25,205),el("p","Researchers disagree on what counts as income and who really pays a tax.","muted"))}},
+"Who pays, who gets":{src:"Congressional Budget Office, partly through the Tax Foundation (2021) and FinObservatory (2022). 2023 exists only in a CBO Excel file not yet added. 2022 dollars for the top 1% were not found.",draw(p){
+  const t=el("div",null,"two even"),a=el("div"),b=el("div");t.append(a,b);p.append(t);const W=a.clientWidth||600,d=D.paid.filter(r=>r.got!=null),rows=[];
+  d.forEach(r=>rows.push([`${r.g}, ${r.y}`,r.tax,"orange",`${n(r.tax,1)}%  ($${n(r.paid)})`,`${r.g}, ${r.y}: paid $${n(r.paid)} in federal tax`],["",r.gotp,"blue",`${n(r.gotp,1)}%  ($${n(r.got)})`,`${r.g}, ${r.y}: received $${n(r.got)} in benefits`]));
+  a.append(el("h2","Per household, % of income"),key([["orange","Federal tax paid"],["blue","Benefits received"]]),hbars(rows,W,Math.min(32,(room()-66)/rows.length),W<520?125:140));
+  b.append(el("h2","Federal tax paid, % of income"));const q=el("table"),h=el("tr"),ys=[2019,2020,2021,2022,2023];["",...ys].forEach(x=>h.append(el("th",x)));q.append(h);
+  ["Top 1%","Richest fifth","Middle fifth"].forEach(g=>{const tr=el("tr");tr.append(el("td",g));ys.forEach(y=>{const r=D.paid.find(z=>z.g===g&&z.y===y);tr.append(el("td",r&&r.tax!=null?n(r.tax,r.y===2019?0:1):"-"))});q.append(tr)});b.append(q);
+  const x=el("h2","Read this first");x.style.margin="14px 0 4px";b.append(x);["Benefits include Social Security and Medicare. Much of that goes to retired people who paid in when they worked, so a working family may get much less.","Pandemic payments cut the middle's tax in 2020 and 2021.","State and sales taxes, defence, roads and schools are left out. So are gains on shares that were not sold, which matter most for the richest."].forEach(s=>{const e=el("p",s,"muted");e.style.marginBottom="6px";b.append(e)})}},
+"Tax since 1945":{src:"Tax Policy Center; National Taxpayers Union Foundation; Piketty, Saez and Zucman through the Tax Foundation; Splinter (2020).",draw(p){
+  const t=el("div",null,"two even"),a=el("div"),b=el("div");t.append(a,b);p.append(t);const r=D.top,W=a.clientWidth||600,H=room()-46,R=100,L=30,T=8,B=22,X=y=>L+(W-L-R)*(y-1945)/(2027-1945),Y=v=>T+(H-T-B)*(1-v/100),g=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H});
+  a.append(el("h2","Income tax rates set by law, %"));[0,25,50,75,100].forEach(v=>g.append(sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"var(--line)"}),sv("text",{x:L-6,y:Y(v)+4,"text-anchor":"end",class:"m"},v)));[1950,1970,1990,2010].forEach(y=>g.append(sv("text",{x:X(y),y:H-4,"text-anchor":"middle",class:"m"},y)));
+  [[1,"orange","Highest"],[2,"blue","Lowest"]].forEach(([i,c,k])=>{g.append(sv("path",{d:r.map((q,j)=>(j?"L":"M")+X(q[0])+" "+Y(q[i])+"L"+X(q[0]+1)+" "+Y(q[i])).join(""),fill:"none",stroke:`var(--${c})`,"stroke-width":2.4}),sv("text",{x:W-R+7,y:Y(r.at(-1)[i])+4},`${k}: ${r.at(-1)[i]}%`))});
+  const hit=sv("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"});hit.onpointermove=ev=>{const q=g.getBoundingClientRect(),i=Math.max(0,Math.min(r.length-1,Math.floor(((ev.clientX-q.left)*W/q.width-L)/(W-L-R)*82))),z=$("tip");z.textContent=`${r[i][0]}: highest ${r[i][1]}%, lowest ${r[i][2]}%`;z.style.display="block";z.style.left=Math.min(ev.clientX+12,innerWidth-z.offsetWidth-8)+"px";z.style.top=ev.clientY+12+"px"};hit.onpointerleave=hide;g.append(hit);a.append(g);
+  const q=b.clientWidth||360,bars=(h,w,c)=>{const e=el("h2",h);e.style.marginTop="8px";b.append(e,hbars(D.burden.filter(z=>z[0]===w).map((z,i)=>[z[1].replace("1950-1959","1950s"),z[2],i?c:"gray",z[2]+"%"]),q,27,60))};
+  bars("Top 1%: all taxes really paid, % of income","Top 1%","orange");bars("Richest fifth: federal taxes","Richest fifth","orange");bars("Middle fifth: federal taxes","Middle fifth","blue");
+  b.append(el("p","Few people reached the 91% bracket in the 1950s, and the top 1% paid about 42% of their income. The studies differ, so compare years, not groups.","muted"))}},
+"The sums":{src:"Bold lines are not official figures. Every step is in scripts/model.py. Sources for each figure are in data/. This table shows a $500 basic income and a 10% tax.",draw(p){
+  const s=el("div",null,"scroll"),t=el("table"),h=el("tr");["Step","Result","What it is","Where it comes from"].forEach(x=>h.append(el("th",x)));t.append(h);
+  D.steps.forEach(r=>{const tr=el("tr"),k=el("td"),w=el("span",r[2]);w.style.fontWeight=/Assumption|Test|Estimate/.test(r[2])?600:400;k.append(w);tr.append(el("td",r[0]),el("td",r[1]),k,el("td",r[3]));t.append(tr)});t.style.fontSize=".82rem";t.querySelectorAll("td,th").forEach(c=>c.style.padding="4px 12px 4px 0");s.append(t);p.append(s)}},
+"Tax history":{src:"US Treasury Working Paper 81 (government estimates, first year); Voteview. Party votes are from the House; n/a means no recorded vote.",draw(p){
+  p.append(el("h2","Only war came close: past tax increases, % of GDP"),key([["blue","Signed by a Democrat"],["red","Signed by a Republican"],["orange","Net cost of a $500 basic income"]]));
+  const s=el("div",null,"scroll"),W=Math.max(p.clientWidth,wide()?0:760),H=room()-24,B=54,T=18,r=[...D.laws,["UBI","","",D.in.net500gdp,null,null]],max=5.3,bw=W/r.length,g=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H,style:`min-width:${W}px`}),y=v=>(H-T-B)*v/max;
+  r.forEach(([law,year,party,v,d,rp],i)=>{const u=law==="UBI",c=u?"orange":party==="Democratic"?"blue":"red",X=bw*i+bw/2,w=bw*.62;g.append(hover(sv("rect",{x:X-w/2,y:H-B-y(v),width:w,height:Math.max(1.5,y(v)),rx:2,fill:`var(--${c})`}),u?`UBI of $500 a month, net: ${n(v,1)}% of GDP`:`${law}: ${n(v,2)}% of GDP. House votes in favour: Democrats ${d??"n/a"}${d==null?"":"%"}, Republicans ${rp??"n/a"}${rp==null?"":"%"}`),sv("text",{x:X,y:H-B-y(v)-5,"text-anchor":"middle"},n(v,1)),sv("text",{x:X,y:H-B+16,"text-anchor":"middle",class:"m"},u?"UBI":"'"+String(year).slice(2)));
+    if(!u)g.append(sv("text",{x:X,y:H-B+32,"text-anchor":"middle",fill:"var(--blue)",style:"fill:var(--blue);font-size:11px"},d==null?"n/a":d),sv("text",{x:X,y:H-B+47,"text-anchor":"middle",style:"fill:var(--red);font-size:11px"},rp==null?"n/a":rp))});s.append(g);p.append(s,el("p","Blue and red numbers: % of House Democrats and Republicans who voted yes.","muted"))}},
+"Bills":{src:"Congressional Research Service R49520, Fortune, Roll Call, PPC Land. Checked 28 December 2026.",draw(p){
+  p.append(el("p","No AI tax bill has a Republican sponsor or has left committee. One, from Sanders, would pay people cash, through a public fund and not a token tax.","muted"));
+  const s=el("div",null,"scroll"),t=el("table"),h=el("tr");["Bill","Sponsor","Tax","Rate","Money for","Cash to everyone"].forEach(x=>h.append(el("th",x)));t.append(h);D.bills.forEach(r=>{const tr=el("tr");r.forEach(c=>tr.append(el("td",c)));t.append(tr)});s.append(t);p.append(s)}}
+};
+function draw(){hide();const p=$("page");p.replaceChildren();PAGES[tab].draw(p);$("foot").textContent="Sources: "+PAGES[tab].src}
+function tabs(){$("tabs").replaceChildren(...Object.keys(PAGES).map(t=>{const b=el("button",t);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",t===tab);b.tabIndex=t===tab?0:-1;b.onclick=()=>{tab=t;tabs();draw()};b.onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){const k=Object.keys(PAGES);tab=k[(k.indexOf(tab)+s+k.length)%k.length];tabs();draw();$("tabs").querySelector("[aria-selected=true]").focus()}};return b}))}
+tabs();draw();
+// Live wealth: today's list from this repository, then each person's newest value from the source. The saved copy stays if anything fails.
+(async()=>{const ok=async u=>{const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw 0;return r};
+  try{rich=await(await ok("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/data/rich_top10.json")).json()}catch(e){}
+  try{const v=await Promise.all(rich.people.map(async x=>(await(await ok(`https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/${x.uri}/history`)).text()).trim().split("\n").at(-1).split(" ")));
+    if(v.some(q=>!(+q[2]>1e4)||q[0]<rich.date))throw 0;v.forEach((q,i)=>rich.people[i].now_bn=Math.round(+q[2]/100)/10);rich.people.sort((a,b)=>b.now_bn-a.now_bn);rich.date=v.map(q=>q[0]).sort().at(-1);live="yes"}catch(e){}
+  if(tab==="10 richest, live")draw()})();
+let size="";addEventListener("resize",()=>{const s=innerWidth+"x"+(wide()?innerHeight:0);if(s!==size){size=s;draw()}});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "TokenTaxUBI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "012b4244-f9ac-57ec-8590-6a211e0fa82e"
+  }
+}

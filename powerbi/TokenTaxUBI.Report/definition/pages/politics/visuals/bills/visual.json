@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "bills",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 0,
+    "width": 1232,
+    "height": 330,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bills"
+                    }
+                  },
+                  "Property": "Bill"
+                }
+              },
+              "queryRef": "Bills.Bill",
+              "nativeQueryRef": "Bill"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bills"
+                    }
+                  },
+                  "Property": "Sponsor"
+                }
+              },
+              "queryRef": "Bills.Sponsor",
+              "nativeQueryRef": "Sponsor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bills"
+                    }
+                  },
+                  "Property": "Tax"
+                }
+              },
+              "queryRef": "Bills.Tax",
+              "nativeQueryRef": "Tax"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bills"
+                    }
+                  },
+                  "Property": "Rate"
+                }
+              },
+              "queryRef": "Bills.Rate",
+              "nativeQueryRef": "Rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bills"
+                    }
+                  },
+                  "Property": "Money for"
+                }
+              },
+              "queryRef": "Bills.Money for",
+              "nativeQueryRef": "Money for"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bills"
+                    }
+                  },
+                  "Property": "Cash to everyone"
+                }
+              },
+              "queryRef": "Bills.Cash to everyone",
+              "nativeQueryRef": "Cash to everyone"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bills"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Bills.Status",
+              "nativeQueryRef": "Status"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AI tax bills in Congress'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AI tax bills in Congress. Sources: CRS, Fortune, Roll Call, PPC Land. Checked 28 December 2026'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sources: CRS, Fortune, Roll Call, PPC Land. Checked 28 December 2026'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

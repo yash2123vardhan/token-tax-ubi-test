@@ -1,0 +1,33 @@
+table 'Other taxes'
+	lineageTag: 7b00973d-3d20-5e33-afc7-877f6a7baa4a
+
+	measure 'Raised, $bn' = SUM('Other taxes'[Raises, $bn])
+		formatString: #,0
+		lineageTag: 3f4186f0-f6d0-5c28-9dfc-f473dd20c918
+
+	column Option
+		dataType: string
+		lineageTag: 56d9a6a3-c9f9-56bb-a0be-b205ce63a3ef
+		summarizeBy: none
+		sourceColumn: Option
+
+		annotation SummarizationSetBy = User
+
+	column 'Raises, $bn'
+		dataType: double
+		lineageTag: d78b3905-6205-5dd9-bd36-31de260cd233
+		summarizeBy: none
+		sourceColumn: Raises, $bn
+
+		annotation SummarizationSetBy = User
+
+	partition 'Other taxes' = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "output/options.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"option", "raises_bn"}),
+				    Named = Table.RenameColumns(Kept, {{"option", "Option"}, {"raises_bn", "Raises, $bn"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Option", type text}, {"Raises, $bn", type number}}, "en-US")
+				in
+				    Result

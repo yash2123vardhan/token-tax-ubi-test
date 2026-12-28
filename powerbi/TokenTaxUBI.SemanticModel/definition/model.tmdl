@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table 'UBI amount'
+ref table 'Tax rate'
+ref table Inputs
+ref table AI
+ref table 'Other taxes'
+ref table Laws
+ref table 'House votes'
+ref table Bills
+ref table 'State laws'
+ref table Richest
+ref table 'Paid and received'
+ref table 'Tax rates'
+ref table Wealth

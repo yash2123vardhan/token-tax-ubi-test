@@ -1,0 +1,37 @@
+table AI
+	lineageTag: 7d201c1e-eca8-5b68-a1e3-19815e8f7f65
+
+	column Key
+		dataType: string
+		lineageTag: 714c67a7-0fef-5e98-a500-5633d0fd886a
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = User
+
+	column Item
+		dataType: string
+		lineageTag: 0accb856-41ef-52b4-8bad-0d0a44e8f1ad
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = User
+
+	column Value
+		dataType: double
+		lineageTag: 63a14d16-2cc7-5764-b6c9-81fb6d659d0d
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+	partition AI = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "data/ai_revenue.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"key", "label", "value"}),
+				    Named = Table.RenameColumns(Kept, {{"key", "Key"}, {"label", "Item"}, {"value", "Value"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Key", type text}, {"Item", type text}, {"Value", type number}}, "en-US")
+				in
+				    Result

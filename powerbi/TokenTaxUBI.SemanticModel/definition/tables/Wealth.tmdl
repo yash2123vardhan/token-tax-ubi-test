@@ -1,0 +1,41 @@
+table Wealth
+	lineageTag: bd990759-5441-54fb-babe-bcdeb7b64185
+
+	measure 'Wealth, $ trillion' = DIVIDE(SUM(Wealth[Millions]), 1000000)
+		formatString: #,0.0
+		lineageTag: b2c44c4f-5d45-538e-8314-2f6ef715ba82
+
+	column Quarter
+		dataType: string
+		lineageTag: 7a8dc3c1-6126-5917-85a4-3f81e6510225
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = User
+
+	column Group
+		dataType: string
+		lineageTag: 714642df-4424-57c1-9170-48617a8b96db
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = User
+
+	column Millions
+		dataType: double
+		lineageTag: 2984a519-a9eb-5955-a192-0a8284659fb7
+		summarizeBy: none
+		sourceColumn: Millions
+
+		annotation SummarizationSetBy = User
+
+	partition Wealth = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "data/wealth_by_group.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"Date", "Category", "Net worth"}),
+				    Named = Table.RenameColumns(Kept, {{"Date", "Quarter"}, {"Category", "Group"}, {"Net worth", "Millions"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Quarter", type text}, {"Group", type text}, {"Millions", type number}}, "en-US")
+				in
+				    Result

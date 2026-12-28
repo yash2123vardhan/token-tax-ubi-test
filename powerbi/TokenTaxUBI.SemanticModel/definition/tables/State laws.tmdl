@@ -1,0 +1,45 @@
+table 'State laws'
+	lineageTag: c6913890-54d5-58fa-af91-ae1dd005e3fb
+
+	column State
+		dataType: string
+		lineageTag: a7d2bf82-7d3e-5deb-93f7-b0f020414c19
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = User
+
+	column Bill
+		dataType: string
+		lineageTag: d901bdeb-ed6b-5f12-a862-cb664e73ca0e
+		summarizeBy: none
+		sourceColumn: Bill
+
+		annotation SummarizationSetBy = User
+
+	column Result
+		dataType: string
+		lineageTag: c50a2cb5-c178-5e2b-8ab7-e43ae2019e68
+		summarizeBy: none
+		sourceColumn: Result
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: string
+		lineageTag: 14af05eb-d35e-5faa-abb5-274f57a80099
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	partition 'State laws' = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "data/state_laws.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"state", "bill", "result", "year"}),
+				    Named = Table.RenameColumns(Kept, {{"state", "State"}, {"bill", "Bill"}, {"result", "Result"}, {"year", "Year"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"State", type text}, {"Bill", type text}, {"Result", type text}, {"Year", type text}}, "en-US")
+				in
+				    Result

@@ -1,0 +1,45 @@
+table 'Tax rates'
+	lineageTag: 2af84420-c0da-5f8d-a88d-16b768bcb285
+
+	measure 'Highest rate, %' = MAX('Tax rates'[Highest])
+		formatString: 0.0
+		lineageTag: 8fe67ed7-6faa-5d56-bfeb-a527970160c0
+
+	measure 'Lowest rate, %' = MAX('Tax rates'[Lowest])
+		formatString: 0.0
+		lineageTag: fe82ead8-e9f7-5735-acdd-09a6a39db5cf
+
+	column Year
+		dataType: int64
+		lineageTag: 5bea601e-eaa8-596d-80c4-d576b5b86660
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Highest
+		dataType: double
+		lineageTag: bd4b14be-5591-516e-b79b-e254bfa86e58
+		summarizeBy: none
+		sourceColumn: Highest
+
+		annotation SummarizationSetBy = User
+
+	column Lowest
+		dataType: double
+		lineageTag: f191f53d-7ac4-5b39-9cb5-dfa0e9a725b4
+		summarizeBy: none
+		sourceColumn: Lowest
+
+		annotation SummarizationSetBy = User
+
+	partition 'Tax rates' = m
+		mode: import
+		source =
+				let
+				    Source = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/yash2123vardhan/token-tax-ubi-test/main/", [RelativePath = "data/income_tax_rates.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Source, {"year", "top_rate", "lowest_rate"}),
+				    Named = Table.RenameColumns(Kept, {{"year", "Year"}, {"top_rate", "Highest"}, {"lowest_rate", "Lowest"}}),
+				    Result = Table.TransformColumnTypes(Named, {{"Year", Int64.Type}, {"Highest", type number}, {"Lowest", type number}}, "en-US")
+				in
+				    Result
