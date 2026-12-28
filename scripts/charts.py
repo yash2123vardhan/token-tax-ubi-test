@@ -199,7 +199,7 @@ def paid_received(o) -> None:
     fig = plt.figure(figsize=(12, 10.4))
     ax = fig.subplot_mosaic("aaaa..bbbbbb\ncccccdddeeee", height_ratios=[1.45, 1])
     a, b, c_, d_, e = (ax[k] for k in "abcde")
-    fig.text(0.015, 0.982, f"The top 1% pay a higher federal tax rate, and still keep about {times:.0f} times what the middle fifth keeps", fontsize=13.5, weight="bold", va="top")
+    fig.text(0.015, 0.982, f"Even after federal tax, the top 1% keep about {times:.0f} times what the middle fifth keeps", fontsize=13.5, weight="bold", va="top")
     fig.text(0.015, 0.947, "US households. Top: federal tax and benefits, % of income before federal tax and means-tested benefits. Bottom: who has more", fontsize=10, color=SOFT, va="top")
     for x in ax.values():
         x.spines[["top", "right", "left", "bottom"]].set_visible(False)
