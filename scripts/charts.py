@@ -215,7 +215,7 @@ def paid_received(o) -> None:
         ticks.append((y + 0.2, f"{r.income_group}\n{r.year}"))
         y += 1.15
     b.set_yticks([q for q, _ in ticks], [s for _, s in ticks]), b.set_xticks([]), b.set_xlim(0, 41), b.set_ylim(y - 0.4, -0.35)
-    b.set_title("Paid and received, per household", loc="left", fontsize=11)
+    b.set_title("Per household", loc="left", fontsize=11)
     b.barh(-9, 0, color=ORANGE, label="Federal tax paid"), b.barh(-9, 0, color=BLUE, label="Benefits received")
     b.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.01, 0.985), ncols=2, fontsize=10)
     save(fig, "09_paid_and_received", "Benefits are Social Security, Medicare, Medicaid, food aid and similar. Much of it goes to retired people, who paid in when they worked. State and sales taxes, defence, roads and\n"

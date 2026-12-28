@@ -1,0 +1,31 @@
+name: Live wealth of the 10 richest
+on:
+  schedule:   # daily; Forbes data is refreshed in the source before this
+    - cron: "53 15 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: data-update
+jobs:
+  update:
+    runs-on: ubuntu-latest   # free in public repositories
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/fetch_rich.py
+      - run: python scripts/charts.py --live
+      - run: python scripts/build_dashboard.py
+      - run: python -m pytest -q tests
+      - name: Commit if anything changed
+        run: |
+          git add data docs output
+          git diff --cached --quiet -- data && exit 0
+          git config user.name "Yash Vardhan"
+          git config user.email "119387028+yash2123vardhan@users.noreply.github.com"
+          TZ=America/Chicago git commit -m "Update the 10 richest (automated daily run)"
+          git pull --rebase
+          git push
