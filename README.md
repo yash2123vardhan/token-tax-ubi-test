@@ -53,6 +53,8 @@ The [plan](PLAN.md) set the limits for being wrong before anything was calculate
 
 The wealth of the richest 0.1% is 13.6 times its 1989 level. For the bottom half it is 6.5 times. Neither is adjusted for inflation.
 
+An automatic job adds one row a day to [`daily_log.csv`](data/daily_log.csv), which builds a record of these estimates over time.
+
 More: [all charts](output), [12 SQL queries](sql), [Power BI report](powerbi), [method and limits](docs/method.md).
 
 ## How sure are we?

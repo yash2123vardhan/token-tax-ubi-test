@@ -1,7 +1,8 @@
 name: Live wealth of the 10 richest
 on:
-  schedule:   # daily; Forbes data is refreshed in the source before this
+  schedule:   # morning and afternoon in Chicago; the second run is a backup if GitHub skips the first
     - cron: "53 15 * * *"
+    - cron: "41 21 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python scripts/fetch_rich.py
+      - run: python scripts/daily_log.py
       - run: python scripts/charts.py --live
       - run: python scripts/build_dashboard.py
       - run: python -m pytest -q tests
