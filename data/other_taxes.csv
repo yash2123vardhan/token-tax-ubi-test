@@ -1,0 +1,4 @@
+key,label,value,unit,year,source_name,source_link,date_checked,status,note
+vat5,"5% value-added tax, broad base",470,USD billion,2030,CBO and Joint Committee on Taxation (December 2026),https://www.cbo.gov/budget-options/63007,2026-12-28,estimate,Net of lower income and payroll taxes
+carbon25,"Carbon tax of $25 a ton, rising 5% a year",93,USD billion,2030,CBO and Joint Committee on Taxation (December 2026),https://www.cbo.gov/budget-options/63008,2026-12-28,estimate,
+ai_fund,Yearly payout of the Sanders AI fund,350,USD billion,2026,Calculated from figures in The Next Web and Roll Call,https://thenextweb.com/news/bernie-sanders-ai-wealth-fund-bill-50-percent-stake,2026-12-28,calculated,5% of the $7 trillion that Sanders claims. No independent estimate was found

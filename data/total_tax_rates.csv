@@ -1,0 +1,6 @@
+group,rate,unit,year,source_name,source_link,date_checked,status,note
+400 richest Americans,24,percent,2018-2020,"Balkir, Saez, Yagan and Zucman (2025), NBER 34170",https://www.nber.org/papers/w34170,2026-12-28,estimate,"All taxes, compared with economic income"
+Whole population,30,percent,2018-2020,"Balkir, Saez, Yagan and Zucman (2025), NBER 34170",https://www.nber.org/papers/w34170,2026-12-28,estimate,"All taxes, compared with economic income"
+Top earners from work,45,percent,2018-2020,"Balkir, Saez, Yagan and Zucman (2025), NBER 34170",https://www.nber.org/papers/w34170,2026-12-28,estimate,"All taxes, compared with economic income"
+"400 richest Americans, critic",38,percent,2018-2020,"Splinter, as reported by the Cato Institute",https://www.cato.org/blog/whats-tax-rate-forbes-400,2026-12-28,estimate,Uses different rules for income and who pays
+"Whole population, critic",25,percent,2018-2020,"Splinter, as reported by the Cato Institute",https://www.cato.org/blog/whats-tax-rate-forbes-400,2026-12-28,estimate,Counts government benefits as income

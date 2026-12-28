@@ -1,0 +1,17 @@
+key,label,value,unit,year,source_name,source_link,date_checked,status,note
+adults,US residents aged 18 and over,269763509,people,2025,"US Census Bureau, SCPRC-EST2025-18+POP",https://files.hawaii.gov/dbedt/census/popestimate/2025/state-pop/SCPRC-EST2025-18+POP.pdf,2026-12-28,reported,1 July 2025 estimate; copy hosted by the State of Hawaii
+gdp,Gross domestic product,31902,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,"Fiscal year projection, Table 1-1"
+revenue,Federal revenue,5596,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,"February projection; actual revenue was 5,403"
+revenue_actual,"Federal revenue, actual",5403,USD billion,2026,"CBO, Accuracy of Budget Projections for Fiscal Year 2026",https://www.cbo.gov/publication/63034,2026-12-28,reported,
+income_tax,Individual income tax,2751,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,
+payroll_tax,Payroll taxes,1826,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,
+corporate_tax,Corporate income tax,404,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,
+outlays,Total federal spending,7449,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,
+social_security,Social Security,1666,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,
+medicare,Medicare,1063,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,
+medicaid,"Medicaid, CHIP and marketplace subsidies",845,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,
+snap,Food assistance (SNAP),100,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,Table 3-2
+credits,"Earned income, child and other tax credits",105,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,Table 3-2; the part paid out as cash
+ssi,Supplemental Security Income,67,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,Table 3-2
+family,Family support and foster care,37,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,Table 3-2
+unemployment,Unemployment compensation,45,USD billion,2026,"CBO, Budget and Economic Outlook 2026 to 2036 (February 2026)",https://www.cbo.gov/system/files/2026-02/61882-Outlook-2026.pdf,2026-12-28,estimate,Table 3-2; not replaced in the model

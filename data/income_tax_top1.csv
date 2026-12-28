@@ -1,0 +1,5 @@
+year,top1_share_income,top1_share_income_tax,bottom50_share_income,bottom50_share_income_tax,unit,source_name,source_link,date_checked,status,note
+2001,17.4,33.2,14.4,4.9,percent,"IRS data, through the Tax Foundation",https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/,2026-12-28,reported,
+2021,,45.8,,,percent,"IRS data, through the Tax Foundation",https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/,2026-12-28,reported,Highest year
+2022,22.4,40.4,,,percent,"IRS data, through the Tax Foundation",https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/,2026-12-28,reported,
+2023,20.6,38.4,12.3,3.3,percent,"IRS data, through the Tax Foundation",https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/,2026-12-28,reported,"Newest year. Federal income tax only. Average rate: 26.3% for the top 1%, 14.1% overall"

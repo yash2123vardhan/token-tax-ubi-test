@@ -1,0 +1,11 @@
+income_group,taxes_counted,period,rate,unit,source_name,source_link,date_checked,status,note
+Top 1%,All taxes,1950-1959,42.0,percent of income,"Piketty, Saez and Zucman, through the Tax Foundation",https://taxfoundation.org/data/all/federal/taxes-on-the-rich-1950s-not-high/,2026-12-28,estimate,Average of the decade
+Top 1%,All taxes,2014,36.4,percent of income,"Piketty, Saez and Zucman, through the Tax Foundation",https://taxfoundation.org/data/all/federal/taxes-on-the-rich-1950s-not-high/,2026-12-28,estimate,
+Top 0.1%,All taxes,1950-1959,50.6,percent of income,"Piketty, Saez and Zucman, through the Tax Foundation",https://taxfoundation.org/data/all/federal/taxes-on-the-rich-1950s-not-high/,2026-12-28,estimate,Average of the decade
+Top 0.1%,All taxes,2014,39.8,percent of income,"Piketty, Saez and Zucman, through the Tax Foundation",https://taxfoundation.org/data/all/federal/taxes-on-the-rich-1950s-not-high/,2026-12-28,estimate,
+Richest fifth,Federal taxes,1979,27.1,percent of income,"Splinter (2020), National Tax Journal",https://www.davidsplinter.com/Splinter-TaxProgressivity-NTJ.pdf,2026-12-28,estimate,Page 1010
+Richest fifth,Federal taxes,2016,26.5,percent of income,"Splinter (2020), National Tax Journal",https://www.davidsplinter.com/Splinter-TaxProgressivity-NTJ.pdf,2026-12-28,estimate,Page 1010
+Middle fifth,Federal taxes,1979,19.1,percent of income,"Splinter (2020), National Tax Journal",https://www.davidsplinter.com/Splinter-TaxProgressivity-NTJ.pdf,2026-12-28,estimate,Page 1010
+Middle fifth,Federal taxes,2016,13.9,percent of income,"Splinter (2020), National Tax Journal",https://www.davidsplinter.com/Splinter-TaxProgressivity-NTJ.pdf,2026-12-28,estimate,Page 1010
+Poorest fifth,Federal taxes,1979,9.3,percent of income,"Splinter (2020), National Tax Journal",https://www.davidsplinter.com/Splinter-TaxProgressivity-NTJ.pdf,2026-12-28,estimate,Page 1010
+Poorest fifth,Federal taxes,2016,1.7,percent of income,"Splinter (2020), National Tax Journal",https://www.davidsplinter.com/Splinter-TaxProgressivity-NTJ.pdf,2026-12-28,estimate,Page 1010

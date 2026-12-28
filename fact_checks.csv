@@ -1,0 +1,6 @@
+date,record,figure,source_link,result
+2026-12-28,rich_top10: March 2020 values,"Musk 24.6, Bezos 113.0, Zuckerberg 54.7, Page 50.9, Brin 49.1",https://www.reddit.com/r/dataisbeautiful/comments/kxsi5z/oc_net_worth_comparison_of_the_top_10_richest/,Match an independent chart of 13 March 2020
+2026-12-28,votes: Omnibus Budget Reconciliation Act of 1993,"House 218-216, Senate 50-50",https://voteview.com/rollcall/RH1030391,Correct. The Vice President broke the tie
+2026-12-28,ubi_cost_inputs: gdp,"$31,902 billion",https://www.cbo.gov/publication/61882,Correct. Printed in two separate CBO tables
+2026-12-28,"taxes_and_benefits: middle fifth and top 1%, 2021","Middle: 6700 paid, 22600 received. Top 1%: 931400 paid, 17700 received",https://taxfoundation.org/data/all/federal/us-federal-fiscal-system-progressive/,"Consistent with CBO 60341 tables C-1 and C-2 (rates 7.8% and 29.8%)"
+2026-12-28,"taxes_and_benefits: richest fifth, 2022",25.9% federal tax rate,https://taxfoundation.org/data/all/federal/us-income-growth-progressive-tax-code-2022/,"The Tax Foundation prints 23.2%, but its own parts add up to at least 25.6%. The rate from CBO dollars is used"
