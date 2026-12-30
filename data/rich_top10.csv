@@ -1,11 +1,11 @@
 rank,name,uri,country,now_bn,now_date,then_bn,then_date,unit,status,source,source_link
-1,Elon Musk,elon-musk,us,962.5,2026-12-29,24.6,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/elon-musk/history
-2,Jeff Bezos,jeff-bezos,us,390.9,2026-12-29,113.0,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/jeff-bezos/history
-3,Mark Zuckerberg,mark-zuckerberg,us,250.0,2026-12-29,54.7,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/mark-zuckerberg/history
-4,Larry Page,larry-page,us,239.7,2026-12-29,50.9,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/larry-page/history
-5,Sergey Brin,sergey-brin,us,220.7,2026-12-29,49.1,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/sergey-brin/history
-6,Michael Dell,michael-dell,us,215.5,2026-12-29,22.9,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/michael-dell/history
-7,Larry Ellison,larry-ellison,us,158.4,2026-12-29,59.2,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/larry-ellison/history
-8,Amancio Ortega,amancio-ortega,es,147.4,2026-12-29,55.8,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/amancio-ortega/history
-9,Rob Walton,rob-walton,us,147.1,2026-12-29,54.1,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/rob-walton/history
-10,Steve Ballmer,steve-ballmer,us,147.0,2026-12-29,52.7,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/steve-ballmer/history
+1,Elon Musk,elon-musk,us,962.0,2026-12-30,24.6,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/elon-musk/history
+2,Jeff Bezos,jeff-bezos,us,390.9,2026-12-30,113.0,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/jeff-bezos/history
+3,Mark Zuckerberg,mark-zuckerberg,us,247.6,2026-12-30,54.7,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/mark-zuckerberg/history
+4,Larry Page,larry-page,us,236.3,2026-12-30,50.9,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/larry-page/history
+5,Sergey Brin,sergey-brin,us,217.6,2026-12-30,49.1,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/sergey-brin/history
+6,Michael Dell,michael-dell,us,214.4,2026-12-30,22.9,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/michael-dell/history
+7,Larry Ellison,larry-ellison,us,155.6,2026-12-30,59.2,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/larry-ellison/history
+8,Rob Walton,rob-walton,us,147.4,2026-12-30,54.1,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/rob-walton/history
+9,Amancio Ortega,amancio-ortega,es,147.4,2026-12-30,55.8,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/amancio-ortega/history
+10,Steve Ballmer,steve-ballmer,us,146.5,2026-12-30,52.7,2020-03-18,USD billion,estimate,Forbes real-time list via komed3/rtb-api,https://raw.githubusercontent.com/komed3/rtb-api/main/api/profile/steve-ballmer/history
