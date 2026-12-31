@@ -1,8 +1,10 @@
 name: Live wealth of the 10 richest
 on:
-  schedule:   # morning and afternoon in Chicago; the second run is a backup if GitHub skips the first
-    - cron: "53 15 * * *"
-    - cron: "41 21 * * *"
+  schedule:   # GitHub often starts runs hours late, so the main run is just after midnight; the afternoon run is a backup
+    - cron: "10 0 * * *"
+      timezone: "America/Chicago"
+    - cron: "41 15 * * *"
+      timezone: "America/Chicago"
   workflow_dispatch:
 permissions:
   contents: write
